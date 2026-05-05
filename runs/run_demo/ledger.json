@@ -1,0 +1,328 @@
+{
+  "started_at": 1778013727.9558039,
+  "passes": [
+    {
+      "n": 1,
+      "op": "SEARCH_ARXIV",
+      "objective": "harvest mechanism-rich abstracts across domains",
+      "why_frontier": "the joint state {EXPLORE,EXPLORE} demands fresh sources",
+      "progress_criterion": "\u22651 hit per query; \u22653 mechanism-keyword matches across hits",
+      "kill_criterion": "0 hits across all queries",
+      "queries": [
+        "reservoir computing physical system algorithm",
+        "sliced wasserstein signal transform",
+        "ordinal pattern symbolic dynamics time series"
+      ],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {},
+      "baseline": {},
+      "falsification": {},
+      "decision": "op=SEARCH_ARXIV; outcome={\"ran\": 1.0, \"hits\": 0.0}",
+      "notes": "hits=0",
+      "agent_state": {
+        "a": "A[SPEAK THINK PROPOSE EXPLORE REMEMBER DEFER DOUBT DEFEND]",
+        "b": "B[LISTEN THINK CRITIQUE EXPLORE REMEMBER DEFER DOUBT DEFEND]",
+        "joint": "joint=0x1a1f"
+      },
+      "wall_seconds": 15.541277647018433
+    },
+    {
+      "n": 2,
+      "op": "EXTRACT_MECH",
+      "objective": "extract concrete implementable mechanisms",
+      "why_frontier": "thinking-pair with one proposer and one critic; ideal for filtering vibes",
+      "progress_criterion": "\u22653 distinct implementable mechanism types extracted",
+      "kill_criterion": "no keyword matches in any abstract",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {},
+      "baseline": {},
+      "falsification": {},
+      "decision": "op=EXTRACT_MECH; outcome={\"ran\": 1.0, \"mechs_extracted\": 0.0}",
+      "notes": "unique_mechs=0 cumulative=0",
+      "agent_state": {
+        "a": "A[LISTEN THINK PROPOSE EXPLOIT REMEMBER DEFER DOUBT DEFEND]",
+        "b": "B[SPEAK THINK PROPOSE EXPLOIT REMEMBER DEFER DOUBT DEFEND]",
+        "joint": "joint=0x1716"
+      },
+      "wall_seconds": 6.747245788574219e-05
+    },
+    {
+      "n": 3,
+      "op": "BUILD_PROTO",
+      "objective": "construct candidate hybrid signature",
+      "why_frontier": "speaker is COMMIT; both EXPLOIT \u2014 convert mechanisms to runnable code",
+      "progress_criterion": "prototype runs on synthetic input and emits finite output",
+      "kill_criterion": "prototype raises or yields NaN/Inf",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {
+        "name": "reservoir_wasserstein_signature",
+        "input": "lorenz_x[2000]",
+        "n_res": 64,
+        "n_proj": 32,
+        "output_len": 512,
+        "output_l2": 17.681315178225283,
+        "output_min": -2.2751902516765345,
+        "output_max": 2.2720268915523567
+      },
+      "baseline": {},
+      "falsification": {},
+      "decision": "op=BUILD_PROTO; outcome={\"ran\": 1.0}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[SPEAK THINK PROPOSE EXPLOIT FORGET DEFER DOUBT DEFEND]",
+        "b": "B[LISTEN THINK PROPOSE EXPLOIT FORGET DEFER DOUBT DEFEND]",
+        "joint": "joint=0x0607"
+      },
+      "wall_seconds": 0.017139673233032227
+    },
+    {
+      "n": 4,
+      "op": "RUN_BASELINE",
+      "objective": "compute reference signatures",
+      "why_frontier": "listener is DOUBT; needs comparator before any novelty claim",
+      "progress_criterion": "baseline numbers emitted",
+      "kill_criterion": "",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {},
+      "baseline": {
+        "fft_top64_l2": 11873.485348042765,
+        "dct_top64_l2": 349.7838667190659,
+        "autocorr64_l2": 4.2014516584566355
+      },
+      "falsification": {},
+      "decision": "op=RUN_BASELINE; outcome={\"ran\": 1.0}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[LISTEN THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT DEFEND]",
+        "b": "B[SPEAK THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT DEFEND]",
+        "joint": "joint=0x2322"
+      },
+      "wall_seconds": 0.0023932456970214844
+    },
+    {
+      "n": 5,
+      "op": "FALSIFY",
+      "objective": "compare candidate vs baselines via 1NN classification",
+      "why_frontier": "agents in attack/defend posture; only test that can falsify",
+      "progress_criterion": "candidate accuracy strictly exceeds best baseline accuracy",
+      "kill_criterion": "candidate accuracy \u2264 best baseline accuracy",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {},
+      "baseline": {},
+      "falsification": {
+        "accuracies": {
+          "candidate_resW": 0.9722222222222222,
+          "ablate_proj": 0.8611111111111112,
+          "ablate_reservoir": 0.8611111111111112,
+          "fft_mag": 0.8888888888888888,
+          "dct": 0.16666666666666666,
+          "autocorr": 0.7777777777777778,
+          "ordinal_hist": 1.0
+        },
+        "accuracies_noisy": {
+          "candidate_resW": 0.9444444444444444,
+          "ablate_proj": 0.8611111111111112,
+          "ablate_reservoir": 0.8055555555555556,
+          "fft_mag": 0.8888888888888888,
+          "dct": 0.16666666666666666,
+          "autocorr": 0.7777777777777778,
+          "ordinal_hist": 0.8333333333333334
+        },
+        "summary": {
+          "candidate_acc": 0.9722222222222222,
+          "candidate_acc_noisy": 0.9444444444444444,
+          "best_baseline_acc": 1.0,
+          "novelty_margin": -0.02777777777777779,
+          "stability": 0.9714285714285714
+        }
+      },
+      "decision": "op=FALSIFY; outcome={\"ran\": 1.0, \"beats_baseline\": 0.0, \"novelty_margin\": -0.02777777777777779, \"stability\": 0.9714285714285714}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[SPEAK THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "b": "B[LISTEN THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "joint": "joint=0xa2a3"
+      },
+      "wall_seconds": 2.930180549621582
+    },
+    {
+      "n": 6,
+      "op": "MUTATE",
+      "objective": "perturb mechanism parameters and re-evaluate",
+      "why_frontier": "both DOUBT \u2014 must perturb instead of giving up",
+      "progress_criterion": "mutation produces a different output",
+      "kill_criterion": "every mutation collapses to identity",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {
+        "mutation_a_len": 1024,
+        "mutation_b_len": 256,
+        "mutation_count": 1
+      },
+      "baseline": {},
+      "falsification": {},
+      "decision": "op=MUTATE; outcome={\"ran\": 1.0}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[LISTEN THINK PROPOSE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "b": "B[SPEAK THINK PROPOSE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "joint": "joint=0xa7a6"
+      },
+      "wall_seconds": 0.03955674171447754
+    },
+    {
+      "n": 7,
+      "op": "FALSIFY",
+      "objective": "compare candidate vs baselines via 1NN classification",
+      "why_frontier": "agents in attack/defend posture; only test that can falsify",
+      "progress_criterion": "candidate accuracy strictly exceeds best baseline accuracy",
+      "kill_criterion": "candidate accuracy \u2264 best baseline accuracy",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {},
+      "baseline": {},
+      "falsification": {
+        "accuracies": {
+          "candidate_resW": 0.9722222222222222,
+          "ablate_proj": 0.8611111111111112,
+          "ablate_reservoir": 0.8611111111111112,
+          "fft_mag": 0.8888888888888888,
+          "dct": 0.16666666666666666,
+          "autocorr": 0.7777777777777778,
+          "ordinal_hist": 1.0
+        },
+        "accuracies_noisy": {
+          "candidate_resW": 0.9444444444444444,
+          "ablate_proj": 0.8611111111111112,
+          "ablate_reservoir": 0.8055555555555556,
+          "fft_mag": 0.8888888888888888,
+          "dct": 0.16666666666666666,
+          "autocorr": 0.7777777777777778,
+          "ordinal_hist": 0.8333333333333334
+        },
+        "summary": {
+          "candidate_acc": 0.9722222222222222,
+          "candidate_acc_noisy": 0.9444444444444444,
+          "best_baseline_acc": 1.0,
+          "novelty_margin": -0.02777777777777779,
+          "stability": 0.9714285714285714
+        }
+      },
+      "decision": "op=FALSIFY; outcome={\"ran\": 1.0, \"beats_baseline\": 0.0, \"novelty_margin\": -0.02777777777777779, \"stability\": 0.9714285714285714}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[SPEAK THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "b": "B[LISTEN THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "joint": "joint=0xa2a3"
+      },
+      "wall_seconds": 2.799433708190918
+    },
+    {
+      "n": 8,
+      "op": "MUTATE",
+      "objective": "perturb mechanism parameters and re-evaluate",
+      "why_frontier": "both DOUBT \u2014 must perturb instead of giving up",
+      "progress_criterion": "mutation produces a different output",
+      "kill_criterion": "every mutation collapses to identity",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {
+        "mutation_a_len": 1024,
+        "mutation_b_len": 256,
+        "mutation_count": 2
+      },
+      "baseline": {},
+      "falsification": {},
+      "decision": "op=MUTATE; outcome={\"ran\": 1.0}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[LISTEN THINK PROPOSE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "b": "B[SPEAK THINK PROPOSE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "joint": "joint=0xa7a6"
+      },
+      "wall_seconds": 0.03767752647399902
+    },
+    {
+      "n": 9,
+      "op": "FALSIFY",
+      "objective": "compare candidate vs baselines via 1NN classification",
+      "why_frontier": "agents in attack/defend posture; only test that can falsify",
+      "progress_criterion": "candidate accuracy strictly exceeds best baseline accuracy",
+      "kill_criterion": "candidate accuracy \u2264 best baseline accuracy",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {},
+      "baseline": {},
+      "falsification": {
+        "accuracies": {
+          "candidate_resW": 0.9722222222222222,
+          "ablate_proj": 0.8611111111111112,
+          "ablate_reservoir": 0.8611111111111112,
+          "fft_mag": 0.8888888888888888,
+          "dct": 0.16666666666666666,
+          "autocorr": 0.7777777777777778,
+          "ordinal_hist": 1.0
+        },
+        "accuracies_noisy": {
+          "candidate_resW": 0.9444444444444444,
+          "ablate_proj": 0.8611111111111112,
+          "ablate_reservoir": 0.8055555555555556,
+          "fft_mag": 0.8888888888888888,
+          "dct": 0.16666666666666666,
+          "autocorr": 0.7777777777777778,
+          "ordinal_hist": 0.8333333333333334
+        },
+        "summary": {
+          "candidate_acc": 0.9722222222222222,
+          "candidate_acc_noisy": 0.9444444444444444,
+          "best_baseline_acc": 1.0,
+          "novelty_margin": -0.02777777777777779,
+          "stability": 0.9714285714285714
+        }
+      },
+      "decision": "op=FALSIFY; outcome={\"ran\": 1.0, \"beats_baseline\": 0.0, \"novelty_margin\": -0.02777777777777779, \"stability\": 0.9714285714285714}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[SPEAK THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "b": "B[LISTEN THINK CRITIQUE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "joint": "joint=0xa2a3"
+      },
+      "wall_seconds": 2.871826171875
+    },
+    {
+      "n": 10,
+      "op": "WRITE_NOT_YET_SOLVED",
+      "objective": "emit honest failure ledger",
+      "why_frontier": "DOUBT survived; honesty rule forbids fake success",
+      "progress_criterion": "",
+      "kill_criterion": "",
+      "queries": [],
+      "sources": [],
+      "mechanisms": [],
+      "prototype": {},
+      "baseline": {},
+      "falsification": {},
+      "decision": "op=WRITE_NOT_YET_SOLVED; outcome={\"ran\": 1.0}",
+      "notes": "",
+      "agent_state": {
+        "a": "A[LISTEN THINK PROPOSE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "b": "B[SPEAK THINK PROPOSE EXPLOIT FORGET COMMIT DOUBT ATTACK]",
+        "joint": "joint=0xa7a6"
+      },
+      "wall_seconds": 7.224082946777344e-05
+    }
+  ]
+}
